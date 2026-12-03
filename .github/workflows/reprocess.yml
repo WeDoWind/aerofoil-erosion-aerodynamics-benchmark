@@ -1,0 +1,32 @@
+name: reprocess
+
+# Reruns the processing from the raw data on DTU Data when a pull request may change the
+# results or the published submissions, and fails if they differ from what it commits. On
+# failure the fresh files are attached to the run as an artifact, ready to commit.
+on:
+  pull_request:
+    paths: [data.yaml, bench/fetch.py, bench/process.py, "submissions/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reprocess:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.4.1
+      - uses: actions/cache@v6
+        with:
+          path: .cache
+          key: raw-${{ hashFiles('data.yaml') }}
+      - run: uv run --locked bench process
+      - run: git diff --exit-code results/ submissions/
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: results
+          path: |
+            results/
+            submissions/

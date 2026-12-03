@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aerofoil erosion aerodynamics benchmark</title>
+<link rel="stylesheet" href="ironlab/ironlab.css">
+<script type="module" src="ironlab/ironlab.js"></script>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; color: #222; background: #fff; max-width: 1100px; margin: 2rem auto; padding: 0 1rem; }
+  h1 { font-size: 1.6rem; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.1rem; margin-top: 2.5rem; }
+  .lead { color: #555; margin-top: 0; }
+  ironlab-figure { margin: 1.5rem 0; }
+  table { border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.9rem; }
+  th, td { padding: 0.25rem 0.6rem; border-bottom: 1px solid #ddd; text-align: right; }
+  th:first-child, td:first-child { text-align: left; }
+  th[colspan] { text-align: center; }
+  dt { font-weight: 600; }
+  dd { margin: 0 0 1rem; }
+  footer { margin-top: 3rem; font-size: 0.85rem; color: #666; }
+</style>
+</head>
+<body>
+<h1>Aerofoil erosion aerodynamics benchmark</h1>
+<p class="lead">Lift and drag of the FFA-W3-211 aerofoil, clean and with sandpaper on the leading
+edge, measured in the Poul la Cour Wind Tunnel (PLCT) at DTU at Reynolds numbers of 3.0, 4.5 and
+6.0 million. The measurements are compared with the published submissions of the IEA Wind Task 46
+aerodynamic benchmark and with the models submitted here.</p>
+
+<p>Rings: measured. Lines: the submitted models, each with its own shade and dash pattern. The
+submissions to the benchmark appear here for the cases its paper plots for them. The tables give,
+for each Reynolds number, the RMS difference from the measured lift and drag between −5° and 10°,
+within each model's range of angles (drag in counts of 10⁻⁴). The third column compares the
+model's maximum lift-to-drag ratio with the measured maximum. A drag value is missing where the
+wake rake gave none, mostly beyond 10°.</p>
+
+<!-- cases -->
+
+<h2>Models</h2>
+<!-- setups -->
+
+<h2>Add your model</h2>
+<p>Add one JSON file to <code>submissions/</code> as described in
+<code>submission.schema.json</code> and open a pull request. See the README of the repository.</p>
+
+<footer>
+Data: Meyer Forsting, A. R., et al. (2026). LERCat Benchmark Data: IEA Task 46 Aerodynamic
+Benchmark on Leading-Edge Erosion and Roughness for the FFA-W3-211 Aerofoil. DTU Data.
+<a href="https://doi.org/10.11583/DTU.35117467.v1">doi:10.11583/DTU.35117467.v1</a>, CC BY 4.0.
+Benchmark paper: Meyer Forsting, A., et al. (2026). Benchmarking aerodynamic codes for 2D
+aerofoils with leading edge erosion. J. Phys.: Conf. Ser. 3224, 042037.
+<a href="https://doi.org/10.1088/1742-6596/3224/4/042037">doi:10.1088/1742-6596/3224/4/042037</a>.
+This page is not a publication of IEA Wind or DTU; it reuses their published data.
+Figures: <a href="https://github.com/thclark/ironlab">IronLab</a>, AGPL-3.0.
+<!-- repo -->
+</footer>
+</body>
+</html>

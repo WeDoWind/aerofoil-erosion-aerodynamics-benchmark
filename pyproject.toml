@@ -1,0 +1,13 @@
+[project]
+name = "bench"
+version = "0.1.0"
+description = "FFA-W3-211 leading-edge roughness benchmark: raw data on DTU Data, results in Git, comparison on GitHub Pages"
+requires-python = ">=3.12"
+dependencies = ["jsonschema>=4.18", "numpy>=2.0", "pyyaml>=6"]
+
+[project.scripts]
+bench = "bench.__main__:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

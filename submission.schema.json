@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Submission",
+  "description": "One model's 2D polars of the FFA-W3-211 aerofoil, clean and with leading-edge sandpaper: one file per model in submissions/.",
+  "type": "object",
+  "required": ["model", "turbulence", "transition", "setup", "data"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "model": {
+      "description": "The name shown in the figures and the tables.",
+      "type": "string",
+      "minLength": 1
+    },
+    "code": {
+      "description": "The software that made the predictions, if any.",
+      "type": "object",
+      "required": ["name", "version"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "version": { "description": "A release or commit, so that the run can be repeated.", "type": "string", "minLength": 1 },
+        "url": { "type": "string", "pattern": "^https://" }
+      }
+    },
+    "turbulence": {
+      "description": "Turbulence model, such as k-ω SST or Spalart-Allmaras, or the boundary-layer method of a viscous-inviscid code.",
+      "type": "string",
+      "minLength": 1
+    },
+    "transition": {
+      "description": "Transition model (γ-Reθ, eᴺ, ...) or fully turbulent, for each case if it differs.",
+      "type": "string",
+      "minLength": 1
+    },
+    "roughness": {
+      "description": "How the sandpaper is modelled, with the roughness input for P400 and P40, such as k_s/c. Required with case 221 or 222.",
+      "type": "string",
+      "minLength": 1
+    },
+    "setup": {
+      "description": "Everything else needed to repeat the predictions: grid, domain, inflow turbulence, solver settings, assumptions.",
+      "type": "string",
+      "minLength": 1
+    },
+    "source": {
+      "description": "Where the data were published, if they were: a version DOI listed in data.yaml and the entry in it. bench process then rewrites data from that source, for the cases listed.",
+      "type": "object",
+      "required": ["doi", "entry", "cases"],
+      "additionalProperties": false,
+      "properties": {
+        "doi": { "type": "string", "pattern": "^10\\." },
+        "entry": { "type": "string", "minLength": 1 },
+        "cases": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": [211, 212, 221, 222] } }
+      }
+    },
+    "data": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["case", "re", "alpha_deg", "cl", "cd"],
+        "additionalProperties": false,
+        "properties": {
+          "case": { "description": "211 clean, free transition; 212 clean, tripped; 221 P40 sandpaper; 222 P400 sandpaper.", "enum": [211, 212, 221, 222] },
+          "re": { "description": "Reynolds number based on the chord.", "enum": [3.0e6, 4.5e6, 6.0e6] },
+          "alpha_deg": { "description": "Angle of attack (deg).", "type": "number", "minimum": -180, "maximum": 180 },
+          "cl": { "description": "Lift coefficient.", "type": "number" },
+          "cd": { "description": "Drag coefficient.", "type": "number", "exclusiveMinimum": 0 }
+        }
+      }
+    }
+  },
+  "if": {
+    "required": ["data"],
+    "properties": { "data": { "contains": { "required": ["case"], "properties": { "case": { "enum": [221, 222] } } } } }
+  },
+  "then": { "required": ["roughness"] }
+}

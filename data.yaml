@@ -1,0 +1,13 @@
+# Raw data on DTU Data (data.dtu.dk, a figshare repository). bench.fetch looks each file up
+# through the figshare API, downloads it on first use and checks its md5.
+# Pin the version DOI (ending in .v<n>), not the concept DOI, so that a rebuild always reads
+# the same files.
+task46:
+  title: >-
+    LERCat Benchmark Data: IEA Task 46 Aerodynamic Benchmark on Leading-Edge Erosion and
+    Roughness for the FFA-W3-211 Aerofoil
+  creators: ["Meyer Forsting, A. R."]
+  license: CC-BY-4.0
+  doi: 10.11583/DTU.35117467.v1
+  files:
+    LERCat_benchmark_all_data_24-03-2026.pkl: ab922aea96c9444fb092bcd8688f20a8
