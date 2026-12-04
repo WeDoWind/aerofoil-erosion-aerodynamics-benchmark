@@ -142,6 +142,11 @@ def setups(submissions: list[dict]) -> str:
         if src := s.get("source"):
             doi = escape(src["doi"])
             parts.append(f'Data: <a href="https://doi.org/{doi}">doi:{doi}</a>, entry {escape(src["entry"])}.')
+        if c := s.get("contact"):
+            who = ", ".join(escape(c[k]) for k in ("name", "organisation") if k in c)
+            if "email" in c:
+                who += f' (<a href="mailto:{escape(c["email"])}">{escape(c["email"])}</a>)'
+            parts.append(f"Contact: {who}.")
         items.append(f"<dt>{escape(s['model'])}</dt><dd>{' '.join(parts)}</dd>")
     return f"<dl>{''.join(items)}</dl>"
 

@@ -44,9 +44,11 @@ Nothing leaves your machine, so this is also how to compare a model in private.
 ## Add your model
 
 Add `submissions/<model>.json` as described in `submission.schema.json`: a name, the code and
-version if any, the turbulence and transition models, the roughness model and its input if you
+version if any, optionally a contact (a person, or a group or organisation), the turbulence and
+transition models, the roughness model and its input if you
 submit case 221 or 222, the rest of the set-up, and one row of `case`, `re`, `alpha_deg`, `cl` and
-`cd` per point. Then open a pull request. See `submissions/ost-openfoam-sst.json` for an example.
+`cd` per point. Then open a pull request and go through its short checklist. See
+`submissions/ost-openfoam-sst.json` for an example.
 
 The page compares each model with the measured points between −5° and 10° (RMS difference in lift
 and in drag) and compares the maximum lift-to-drag ratios.

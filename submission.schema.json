@@ -23,6 +23,17 @@
         "url": { "type": "string", "pattern": "^https://" }
       }
     },
+    "contact": {
+      "description": "Optional: whom to ask about the submission, a person or a group, department or organisation. Shown on the page as given.",
+      "type": "object",
+      "required": ["name"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "description": "A person, or a group, department or organisation.", "type": "string", "minLength": 1 },
+        "organisation": { "type": "string", "minLength": 1 },
+        "email": { "type": "string", "pattern": "^[^@\\s]+@[^@\\s]+$" }
+      }
+    },
     "turbulence": {
       "description": "Turbulence model, such as k-ω SST or Spalart-Allmaras, or the boundary-layer method of a viscous-inviscid code.",
       "type": "string",
