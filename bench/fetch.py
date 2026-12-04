@@ -9,6 +9,7 @@ name; the md5 in data.yaml picks the right one.
 import hashlib
 import json
 import re
+import shutil
 import urllib.request
 from pathlib import Path
 
@@ -17,6 +18,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = ROOT / ".cache"
 API = "https://api.figshare.com/v2"
+TIMEOUT = 60  # s without a response or without data before a request fails
 
 
 def figshare_version(doi: str) -> tuple[int, int]:
@@ -29,7 +31,7 @@ def figshare_version(doi: str) -> tuple[int, int]:
 
 def download_url(doi: str, name: str, md5: str) -> str:
     article, version = figshare_version(doi)
-    with urllib.request.urlopen(f"{API}/articles/{article}/versions/{version}") as r:
+    with urllib.request.urlopen(f"{API}/articles/{article}/versions/{version}", timeout=TIMEOUT) as r:
         files = json.load(r)["files"]
     for f in files:
         if f["name"] == name and md5 in (f.get("computed_md5"), f.get("supplied_md5")):
@@ -53,7 +55,8 @@ def fetch(name: str) -> Path:
     print(f"downloading {url} ({name})")
     path.parent.mkdir(parents=True, exist_ok=True)
     part = path.with_name(name + ".part")
-    urllib.request.urlretrieve(url, part)
+    with urllib.request.urlopen(url, timeout=TIMEOUT) as r, part.open("wb") as f:
+        shutil.copyfileobj(r, f, 1 << 20)
     with part.open("rb") as f:
         if hashlib.file_digest(f, "md5").hexdigest() != md5:
             part.unlink()

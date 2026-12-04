@@ -14,6 +14,7 @@ permissions:
 jobs:
   reprocess:
     runs-on: ubuntu-latest
+    timeout-minutes: 30  # the first run downloads about 400 MB; later runs use the cache
     steps:
       - uses: actions/checkout@v7
       - uses: astral-sh/setup-uv@v10.4.1
