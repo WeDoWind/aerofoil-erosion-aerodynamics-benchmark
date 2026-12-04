@@ -6,10 +6,14 @@
     "version": "v2606",
     "url": "https://www.openfoam.com"
   },
+  "contact": {
+    "name": "Wind Energy Innovation Services",
+    "organisation": "OST"
+  },
   "turbulence": "k-ω SST; Hellsten's F3 term in the SST limiter on in the rough cases",
   "transition": "Fully turbulent",
   "roughness": "Knopp et al. (2009) rough-wall conditions for k and ω (own implementation); k_s/c = 125e-6 (P400), 1477e-6 (P40), the values of DTU, on x/c ≤ 0.04 (pressure side) and x/c ≤ 0.03 (suction side).",
-  "setup": "simpleFoam (SIMPLEC), steady incompressible RANS, linearUpwind for U, k and ω. Ambient turbulence 0.1 % held by decay control. O-grid from c2d-ext: 526 surface cells (14 on the trailing edge), 309 normal cells, first cell 1e-6 c, far field at 1000 chords. Wind tunnel model coordinates (trailing edge 0.223 % c). Angles of attack from −6° to 20° in steps of 2°. Each value is the mean over the last 1000 iterations of a converged run. P400 at 6.0 million not run.",
+  "setup": "simpleFoam (SIMPLEC), steady incompressible RANS, linearUpwind for U, k and ω. Ambient turbulence 0.1 % held by decay control. O-grid from c2d-ext: 526 surface cells (14 on the trailing edge), 309 normal cells, first cell 1e-6 c, far field at 1000 chords with free-stream conditions (freestreamVelocity, freestreamPressure; inletOutlet for k and ω). Wind tunnel model coordinates (trailing edge 0.223 % c). Angles of attack from −6° to 20° in steps of 2°. Each value is the mean over the last 1000 iterations of a converged run. P400 at 6.0 million not run.",
   "data": [
     {"case": 212, "re": 3000000.0, "alpha_deg": -6.0, "cl": -0.39578, "cd": 0.012806},
     {"case": 212, "re": 3000000.0, "alpha_deg": -4.0, "cl": -0.14826, "cd": 0.011691},
