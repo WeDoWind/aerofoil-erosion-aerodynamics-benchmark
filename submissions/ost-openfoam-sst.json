@@ -7,7 +7,7 @@
     "url": "https://www.openfoam.com"
   },
   "contact": {
-    "name": "Wind Energy Innovation Services",
+    "name": "Wind Energy Innovation",
     "organisation": "OST"
   },
   "turbulence": "k-ω SST; Hellsten's F3 term in the SST limiter on in the rough cases",
