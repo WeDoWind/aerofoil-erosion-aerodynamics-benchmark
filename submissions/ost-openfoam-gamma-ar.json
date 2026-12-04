@@ -1,0 +1,38 @@
+{
+  "$schema": "../submission.schema.json",
+  "model": "OST: OF-γ-Reθ-Ar",
+  "code": {
+    "name": "OpenFOAM (ESI)",
+    "version": "v2606",
+    "url": "https://www.openfoam.com"
+  },
+  "contact": {
+    "name": "Wind Energy Innovation Services",
+    "organisation": "OST"
+  },
+  "turbulence": "k-ω SST (Hellsten's F3 off)",
+  "transition": "γ-Reθ (Langtry-Menter) with the Kato-Launder production term; in cases 221 and 222 with the roughness amplification (A_r) transport equation in Dassler's form (own implementation, the approach TNO entered in the IEA Wind Task 46 benchmark)",
+  "roughness": "A_r wall value 8 k⁺ and Wilcox's rough-wall ω on x/c ≤ 0.04 (pressure side) and x/c ≤ 0.03 (suction side), k = 0 at the wall. k_s at TNO's scale: P40 k_s/c = 0.0882 (79.4 mm at the 0.9 m model chord), from Eq. (10) of Vimalakanthan et al. (2023), doi:10.5194/wes-8-41-2023, at the 425 µm grain height and an assumed 3 % coverage. Eq. (10) has no value for the 35 µm P400 grain, so P400 has k_s = 4 mm (k_s/c = 4.44e-3), run at 6.0 million only; 16 mm changes C_d by at most 2e-4.",
+  "setup": "simpleFoam (SIMPLEC), steady incompressible RANS, linearUpwind for all transported variables. Ambient turbulence 0.1 % held by decay control, ν_t/ν = 1 in the free stream, Reθt initialised from the Langtry-Menter correlation. O-grid from c2d-ext: 526 surface cells (14 on the trailing edge), 309 normal cells, first cell 1e-6 c, far field at 1000 chords with free-stream conditions (freestreamVelocity, freestreamPressure; inletOutlet for k and ω). Wind tunnel model coordinates (trailing edge 0.223 % c). Angles of attack 0°, 4°, 8° and 12°. Each value is the mean over the last 1000 iterations; all runs converged except case 211 at 3.0 million and 0°, which ended at the 20 000-iteration cap in a limit cycle of ±2e-4 in C_l and ±3e-5 in C_d.",
+  "data": [
+    {"case": 211, "re": 3000000.0, "alpha_deg": 0.0, "cl": 0.37043, "cd": 0.006315},
+    {"case": 211, "re": 3000000.0, "alpha_deg": 4.0, "cl": 0.85672, "cd": 0.007143},
+    {"case": 211, "re": 3000000.0, "alpha_deg": 8.0, "cl": 1.3275, "cd": 0.008798},
+    {"case": 211, "re": 3000000.0, "alpha_deg": 12.0, "cl": 1.73444, "cd": 0.014438},
+    {"case": 211, "re": 6000000.0, "alpha_deg": 0.0, "cl": 0.37522, "cd": 0.005638},
+    {"case": 211, "re": 6000000.0, "alpha_deg": 4.0, "cl": 0.8639, "cd": 0.006355},
+    {"case": 211, "re": 6000000.0, "alpha_deg": 8.0, "cl": 1.33192, "cd": 0.008586},
+    {"case": 211, "re": 6000000.0, "alpha_deg": 12.0, "cl": 1.72996, "cd": 0.015},
+    {"case": 221, "re": 3000000.0, "alpha_deg": 0.0, "cl": 0.33255, "cd": 0.01258},
+    {"case": 221, "re": 3000000.0, "alpha_deg": 4.0, "cl": 0.8009, "cd": 0.01418},
+    {"case": 221, "re": 3000000.0, "alpha_deg": 8.0, "cl": 1.22069, "cd": 0.018952},
+    {"case": 221, "re": 3000000.0, "alpha_deg": 12.0, "cl": 1.46847, "cd": 0.035955},
+    {"case": 221, "re": 6000000.0, "alpha_deg": 0.0, "cl": 0.34353, "cd": 0.011003},
+    {"case": 221, "re": 6000000.0, "alpha_deg": 4.0, "cl": 0.8172, "cd": 0.012422},
+    {"case": 221, "re": 6000000.0, "alpha_deg": 8.0, "cl": 1.25189, "cd": 0.016319},
+    {"case": 221, "re": 6000000.0, "alpha_deg": 12.0, "cl": 1.56782, "cd": 0.027413},
+    {"case": 222, "re": 6000000.0, "alpha_deg": 0.0, "cl": 0.345, "cd": 0.010746},
+    {"case": 222, "re": 6000000.0, "alpha_deg": 4.0, "cl": 0.81942, "cd": 0.012138},
+    {"case": 222, "re": 6000000.0, "alpha_deg": 8.0, "cl": 1.25592, "cd": 0.01594}
+  ]
+}
